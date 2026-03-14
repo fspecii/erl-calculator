@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Repair Cost Estimator London | Emergency Repairs London</title>
+  <meta name="description" content="Estimate the cost of emergency plumbing, electrical, drain and boiler repairs in London. Instant price guide for callout fees, hourly rates and out-of-hours uplifts." />
+  <link rel="canonical" href="https://emergencyrepairslondon.co.uk/cost-estimator" />
+  <style>
+    :root {
+      --blue: #1a4fa0;
+      --blue-dark: #123a7a;
+      --blue-light: #e8f0fd;
+      --orange: #e85c1a;
+      --green: #1a8a4a;
+      --gray-light: #f5f6f8;
+      --gray: #6b7280;
+      --border: #dde1e9;
+      --text: #1a1f2e;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.6;
+    }
+    header {
+      background: var(--blue);
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header .logo { font-weight: 700; font-size: 1.1rem; }
+    header a.cta-header {
+      background: var(--orange);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .hero {
+      background: var(--blue-light);
+      padding: 36px 20px 28px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 { font-size: 1.7rem; font-weight: 800; color: var(--blue-dark); line-height: 1.25; margin-bottom: 10px; }
+    .hero p { color: var(--gray); max-width: 560px; margin: 0 auto; font-size: 1rem; }
+    .container { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin: 24px 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .card h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 18px; color: var(--blue-dark); }
+    .field { margin-bottom: 18px; }
+    .field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 7px;
+      color: var(--text);
+    }
+    .field label .hint {
+      font-weight: 400;
+      color: var(--gray);
+      font-size: 0.82rem;
+      display: block;
+      margin-top: 2px;
+    }
+    .btn-group {
+      display: grid;
+      gap: 8px;
+    }
+    .btn-group.cols-2 { grid-template-columns: 1fr 1fr; }
+    .btn-group.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .option-btn {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .option-btn:hover { border-color: var(--blue); background: var(--blue-light); }
+    .option-btn.selected { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .checkbox-group { display: flex; flex-direction: column; gap: 8px; }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .checkbox-item input { width: 18px; height: 18px; cursor: pointer; accent-color: var(--blue); }
+    .calc-btn {
+      width: 100%;
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s;
+    }
+    .calc-btn:hover { background: #c94d12; }
+    #result { display: none; }
+    .result-header {
+      background: var(--blue);
+      color: #fff;
+      border-radius: var(--radius) var(--radius) 0 0;
+      padding: 20px 24px;
+      margin: -24px -24px 20px;
+    }
+    .result-header .label { font-size: 0.85rem; opacity: 0.85; margin-bottom: 4px; }
+    .result-header .range { font-size: 2rem; font-weight: 800; }
+    .result-header .sub { font-size: 0.85rem; opacity: 0.75; margin-top: 4px; }
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .breakdown-row:last-child { border-bottom: none; }
+    .breakdown-row .bk-label { color: var(--gray); }
+    .breakdown-row .bk-value { font-weight: 600; }
+    .factors-list { list-style: none; padding: 0; }
+    .factors-list li {
+      padding: 6px 0 6px 20px;
+      position: relative;
+      font-size: 0.88rem;
+      color: var(--gray);
+    }
+    .factors-list li::before { content: "↑"; position: absolute; left: 0; color: var(--orange); font-weight: 700; }
+    .disclaimer {
+      background: #fffbe8;
+      border: 1px solid #f0d060;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      color: #7a6a10;
+      margin-top: 16px;
+    }
+    .cta-box {
+      background: var(--blue-dark);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      margin: 24px 0;
+    }
+    .cta-box h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .cta-box p { font-size: 0.9rem; opacity: 0.85; margin-bottom: 16px; }
+    .cta-box .cta-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .faq { margin: 32px 0; }
+    .faq h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; color: var(--blue-dark); }
+    details { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; }
+    details summary {
+      padding: 14px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details summary::after { content: "+"; font-size: 1.2rem; color: var(--blue); }
+    details[open] summary::after { content: "−"; }
+    details .faq-body { padding: 0 16px 16px; font-size: 0.9rem; color: var(--gray); line-height: 1.7; }
+    .explainer { margin: 32px 0; }
+    .explainer h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; color: var(--blue-dark); }
+    .explainer p { font-size: 0.92rem; color: var(--gray); margin-bottom: 12px; line-height: 1.7; }
+    footer {
+      background: var(--gray-light);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 20px;
+      font-size: 0.82rem;
+      color: var(--gray);
+    }
+    footer a { color: var(--blue); text-decoration: none; }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.35rem; }
+      .btn-group.cols-3 { grid-template-columns: 1fr 1fr; }
+      .btn-group.cols-2 { grid-template-columns: 1fr; }
+      .result-header .range { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🔧 Emergency Repairs London</div>
+  <a class="cta-header" href="tel:+447456975436">📞 Call Now: 07456 975436</a>
+</header>
+
+<div class="hero">
+  <h1>Emergency Repair Cost Estimator<br>for London</h1>
+  <p>Get an instant estimate for emergency plumbing, electrical, drain and boiler repair costs in London. Based on current London market rates — not a quote, but a useful guide before you call.</p>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Answer a few quick questions</h2>
+
+    <!-- Service Type -->
+    <div class="field">
+      <label>What type of repair do you need?</label>
+      <div class="btn-group cols-2" id="service-group">
+        <button class="option-btn" data-group="service" data-value="plumber">🚿 Emergency Plumber</button>
+        <button class="option-btn" data-group="service" data-value="electrician">⚡ Emergency Electrician</button>
+        <button class="option-btn" data-group="service" data-value="drains">🔩 Blocked Drains</button>
+        <button class="option-btn" data-group="service" data-value="boiler">🔥 Boiler / Heating</button>
+      </div>
+    </div>
+
+    <!-- Time Band -->
+    <div class="field">
+      <label>When do you need the engineer?
+        <span class="hint">This significantly affects pricing</span>
+      </label>
+      <div class="btn-group cols-2" id="time-group">
+        <button class="option-btn" data-group="time" data-value="daytime">☀️ Weekday daytime (8am–6pm)</button>
+        <button class="option-btn" data-group="time" data-value="evening">🌆 Evening (6pm–11pm)</button>
+        <button class="option-btn" data-group="time" data-value="weekend">📅 Weekend / Bank holiday</button>
+        <button class="option-btn" data-group="time" data-value="night">🌙 Night (11pm–8am)</button>
+      </div>
+    </div>
+
+    <!-- Visit Type -->
+    <div class="field">
+      <label>What do you expect from the visit?</label>
+      <div class="btn-group cols-2" id="visit-group">
+        <button class="option-btn" data-group="visit" data-value="diagnosis">🔍 Diagnosis only</button>
+        <button class="option-btn" data-group="visit" data-value="repair">🔧 Diagnosis + likely repair</button>
+      </div>
+    </div>
+
+    <!-- Job Size -->
+    <div class="field">
+      <label>How long do you think the job will take?
+        <span class="hint">Your best guess is fine — the engineer will confirm on site</span>
+      </label>
+      <div class="btn-group cols-2" id="size-group">
+        <button class="option-btn" data-group="size" data-value="under1">Under 1 hour</button>
+        <button class="option-btn" data-group="size" data-value="one2">1–2 hours</button>
+        <button class="option-btn" data-group="size" data-value="two4">2–4 hours</button>
+        <button class="option-btn" data-group="size" data-value="four_plus">4+ hours</button>
+      </div>
+    </div>
+
+    <!-- Extras -->
+    <div class="field">
+      <label>Likely extras? <span class="hint">Optional — tick if applicable</span></label>
+      <div class="checkbox-group">
+        <label class="checkbox-item">
+          <input type="checkbox" id="extra-parts"> Parts or materials likely needed
+        </label>
+        <label class="checkbox-item" id="extra-cctv-row">
+          <input type="checkbox" id="extra-cctv"> CCTV drain survey needed
+        </label>
+        <label class="checkbox-item" id="extra-boilerpart-row">
+          <input type="checkbox" id="extra-boilerpart"> Boiler part likely needed
+        </label>
+      </div>
+    </div>
+
+    <button class="calc-btn" onclick="calculate()">Get My Estimate →</button>
+  </div>
+
+  <!-- Result -->
+  <div class="card" id="result">
+    <div class="result-header">
+      <div class="label">Estimated cost range</div>
+      <div class="range" id="result-range">£—</div>
+      <div class="sub" id="result-sub"></div>
+    </div>
+
+    <h2 style="margin-bottom:12px">Breakdown</h2>
+    <div id="breakdown-rows"></div>
+
+    <div style="margin-top:18px">
+      <strong style="font-size:0.9rem;color:var(--gray)">What can push the price higher:</strong>
+      <ul class="factors-list" id="factors-list"></ul>
+    </div>
+
+    <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;padding:14px 16px;margin:16px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <div>
+        <strong style="font-size:0.95rem;color:#166534;">Want an exact price right now?</strong><br>
+        <span style="font-size:0.83rem;color:#15803d;">We'll quote you over the phone — no obligation</span>
+      </div>
+      <a href="tel:+447456975436" style="background:#16a34a;color:#fff;padding:10px 18px;border-radius:7px;text-decoration:none;font-weight:700;font-size:0.95rem;white-space:nowrap;">📞 Call us now</a>
+    </div>
+
+    <div class="disclaimer">
+      ⚠️ <strong>This is an estimate, not a fixed quote.</strong> Actual cost depends on what the engineer finds on site, parts required, access difficulty, and other factors. Prices are based on current London market ranges and are inclusive of VAT.
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-box" id="cta-box" style="display:none">
+    <h3>Want an exact price — not an estimate?</h3>
+    <p>Call us now. We'll give you a clear price over the phone before any engineer visits. No obligation, no surprise bills.</p>
+    <div class="cta-links">
+      <a class="btn-primary" href="tel:+447456975436">📞 Call 07456 975436</a>
+      <a class="btn-secondary" href="https://emergencyrepairslondon.co.uk" target="_blank">Visit our site →</a>
+    </div>
+    <p style="font-size:0.8rem;opacity:0.65;margin-top:14px;">Available 24/7 · All London boroughs · Fixed call-out fee · No hidden charges</p>
+  </div>
+
+  <!-- Explainer -->
+  <div class="explainer">
+    <h2>Why do emergency repair prices vary so much in London?</h2>
+    <p><strong>Callout fee vs hourly rate:</strong> Most emergency engineers charge a callout or attendance fee to cover travel and the first portion of the visit, plus an hourly rate for time on site. Some include the first hour in the callout fee, others charge separately.</p>
+    <p><strong>Time of day matters significantly:</strong> Evening, weekend, and overnight jobs cost more because engineers are working outside standard hours. Uplifts of 25–100% are typical in London depending on the time and trade.</p>
+    <p><strong>Diagnosis vs repair:</strong> If you only need someone to assess the problem and give you a quote, the cost is lower. If repair work is carried out during the same visit, you'll pay for both the attendance and the time on the tools.</p>
+    <p><strong>Parts and materials:</strong> Boiler parts, pipe fittings, and electrical components can add significantly to the final bill — sometimes as much as or more than the labour cost. This estimate does not include parts unless noted.</p>
+    <p><strong>Location in London:</strong> Central London zones can carry small additional charges from some providers. This estimate is based on typical Greater London pricing.</p>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq">
+    <h2>Common questions about emergency repair costs in London</h2>
+
+    <details>
+      <summary>What is a callout fee?</summary>
+      <div class="faq-body">A callout fee (also called an attendance fee or call-out charge) is what an engineer charges just to come to your property. It covers their travel time, fuel, and the cost of being available at short notice. It is separate from any work they do once they arrive, unless the provider specifies that the first hour is included.</div>
+    </details>
+
+    <details>
+      <summary>Why is an emergency electrician more expensive at night?</summary>
+      <div class="faq-body">Out-of-hours work — evenings, nights, weekends and bank holidays — requires engineers to be on call outside normal working hours. Most trades apply an uplift of 25% to 100% to their standard rates to reflect this. In London, night callouts typically carry the highest premium due to demand and transport costs.</div>
+    </details>
+
+    <details>
+      <summary>Does the estimate include VAT?</summary>
+      <div class="faq-body">The ranges shown are based on typical market prices and should be treated as VAT-inclusive estimates. Individual providers may quote excluding VAT — always confirm at booking.</div>
+    </details>
+
+    <details>
+      <summary>What if I only need someone to look and give me a quote?</summary>
+      <div class="faq-body">A diagnosis-only visit will typically cost less than a combined diagnosis and repair visit, because the engineer is only attending to assess the problem. However, if you then proceed with the repair, some providers will apply the diagnostic fee toward the repair cost. Always ask before booking.</div>
+    </details>
+
+    <details>
+      <summary>How much do boiler parts add to the cost?</summary>
+      <div class="faq-body">Parts can add anywhere from £30 for minor fittings to £300–£800 for major components like PCBs or heat exchangers. The total cost of a boiler repair can therefore vary significantly from the labour estimate alone. A good engineer will quote for parts before proceeding.</div>
+    </details>
+
+    <details>
+      <summary>What is included in a CCTV drain survey?</summary>
+      <div class="faq-body">A CCTV drain survey involves a small camera being fed into the drain to identify the exact location and nature of a blockage or damage. It typically costs £150–£300 depending on the depth and length of the survey, and may include a written report. It is usually recommended when a standard unblocking does not resolve the issue.</div>
+    </details>
+  </div>
+
+</div>
+
+<footer>
+  <p>This estimator is provided by <a href="https://emergencyrepairslondon.co.uk" target="_blank">Emergency Repairs London</a>. Estimates are for guidance only and are not a fixed quote. Prices based on current London market data.</p>
+  <p style="margin-top:6px">© 2026 Emergency Repairs London | 07456 975436</p>
+</footer>
+
+<script>
+// ─── PRICING CONFIG ───────────────────────────────────────────────
+const CONFIG = {
+  plumber: {
+    callout_base:     95,
+    callout_emerg:    140,
+    hourly_base:      85,
+    hourly_high:      115,
+    mult_evening:     1.35,
+    mult_weekend:     1.5,
+    mult_night:       1.85,
+    parts_low:        50,
+    parts_high:       200,
+    label: "Emergency Plumber"
+  },
+  electrician: {
+    callout_base:     95,
+    callout_emerg:    120,
+    hourly_base:      95,
+    hourly_high:      130,
+    mult_evening:     1.35,
+    mult_weekend:     1.5,
+    mult_night:       1.85,
+    parts_low:        30,
+    parts_high:       150,
+    label: "Emergency Electrician"
+  },
+  drains: {
+    callout_base:     85,
+    callout_emerg:    175,
+    hourly_base:      75,
+    hourly_high:      110,
+    mult_evening:     1.3,
+    mult_weekend:     1.45,
+    mult_night:       1.75,
+    cctv_low:         150,
+    cctv_high:        300,
+    parts_low:        0,
+    parts_high:       80,
+    label: "Blocked Drain"
+  },
+  boiler: {
+    callout_base:     85,
+    callout_emerg:    120,
+    hourly_base:      90,
+    hourly_high:      130,
+    mult_evening:     1.35,
+    mult_weekend:     1.5,
+    mult_night:       1.85,
+    parts_low:        80,
+    parts_high:       400,
+    part_repair_low:  150,
+    part_repair_high: 600,
+    label: "Boiler / Heating"
+  }
+};
+
+// Hours map: [low_hrs, high_hrs]
+const SIZE_HRS = {
+  under1:   [0.75, 1],
+  one2:     [1,    2],
+  two4:     [2,    4],
+  four_plus:[4,    6]
+};
+
+// ─── STATE ────────────────────────────────────────────────────────
+const state = { service: null, time: null, visit: null, size: null };
+
+// ─── OPTION BUTTONS ───────────────────────────────────────────────
+document.querySelectorAll('.option-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const group = btn.dataset.group;
+    document.querySelectorAll(`[data-group="${group}"]`).forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    state[group] = btn.dataset.value;
+
+    // Show/hide drain-specific extras
+    if (group === 'service') {
+      document.getElementById('extra-cctv-row').style.display = state.service === 'drains' ? 'flex' : 'none';
+      document.getElementById('extra-boilerpart-row').style.display = state.service === 'boiler' ? 'flex' : 'none';
+    }
+  });
+});
+
+// Hide boiler/drain extras on load
+document.getElementById('extra-cctv-row').style.display = 'none';
+document.getElementById('extra-boilerpart-row').style.display = 'none';
+
+// ─── CALCULATE ────────────────────────────────────────────────────
+function calculate() {
+  const { service, time, visit, size } = state;
+  if (!service || !time || !visit || !size) {
+    alert('Please answer all questions to get your estimate.');
+    return;
+  }
+
+  const cfg = CONFIG[service];
+  const hrs = SIZE_HRS[size];
+  const isEmerg = time !== 'daytime';
+  const multiplier = time === 'daytime' ? 1
+    : time === 'evening' ? cfg.mult_evening
+    : time === 'weekend' ? cfg.mult_weekend
+    : cfg.mult_night;
+
+  // Callout
+  const callout_low  = isEmerg ? cfg.callout_emerg : cfg.callout_base;
+  const callout_high = isEmerg ? Math.round(cfg.callout_emerg * 1.2) : Math.round(cfg.callout_base * 1.15);
+
+  let labour_low, labour_high;
+  if (visit === 'diagnosis') {
+    labour_low  = 0;
+    labour_high = 0;
+  } else {
+    labour_low  = Math.round(cfg.hourly_base  * hrs[0] * multiplier);
+    labour_high = Math.round(cfg.hourly_high * hrs[1] * multiplier);
+  }
+
+  // Parts
+  const hasParts     = document.getElementById('extra-parts').checked;
+  const hasCCTV      = document.getElementById('extra-cctv').checked;
+  const hasBoilerPart= document.getElementById('extra-boilerpart').checked;
+
+  let parts_low = 0, parts_high = 0;
+  if (hasParts)     { parts_low  += cfg.parts_low;  parts_high  += cfg.parts_high; }
+  if (hasCCTV)      { parts_low  += cfg.cctv_low || 0; parts_high += cfg.cctv_high || 0; }
+  if (hasBoilerPart){ parts_low  += cfg.part_repair_low || 0; parts_high += cfg.part_repair_high || 0; }
+
+  const total_low  = callout_low  + labour_low  + parts_low;
+  const total_high = callout_high + labour_high + parts_high;
+
+  // Round to nearest £5
+  const rnd = x => Math.round(x / 5) * 5;
+
+  // Build breakdown
+  const rows = [];
+  rows.push({ label: `Callout / attendance fee (${isEmerg ? 'out-of-hours' : 'standard'})`, val: `£${rnd(callout_low)}–£${rnd(callout_high)}` });
+  if (visit === 'repair') {
+    const mult_label = multiplier > 1 ? ` × ${multiplier} out-of-hours rate` : '';
+    rows.push({ label: `Labour — ${hrs[0]}–${hrs[1]} hours${mult_label}`, val: `£${rnd(labour_low)}–£${rnd(labour_high)}` });
+  } else {
+    rows.push({ label: 'Labour (diagnosis only visit)', val: 'Included in callout' });
+  }
+  if (hasParts)      rows.push({ label: 'Parts / materials estimate', val: `£${rnd(cfg.parts_low)}–£${rnd(cfg.parts_high)}` });
+  if (hasCCTV)       rows.push({ label: 'CCTV drain survey', val: `£${rnd(cfg.cctv_low||0)}–£${rnd(cfg.cctv_high||0)}` });
+  if (hasBoilerPart) rows.push({ label: 'Boiler part (estimate)', val: `£${rnd(cfg.part_repair_low||0)}–£${rnd(cfg.part_repair_high||0)}` });
+
+  // Factors
+  const factors = [];
+  if (multiplier > 1) factors.push(`Out-of-hours work adds ${Math.round((multiplier-1)*100)}% to standard rates`);
+  factors.push('Additional hours if the job is more complex than expected');
+  factors.push('Specialist parts or materials not carried on the van');
+  if (service === 'drains') factors.push('Multiple drain sections affected or deep excavation required');
+  if (service === 'boiler') factors.push('Major components such as heat exchanger or PCB');
+  factors.push('Difficult access or large properties');
+  if (time === 'night') factors.push('Late-night jobs in central London may carry additional charges');
+
+  // Render
+  document.getElementById('result-range').textContent = `£${rnd(total_low)} – £${rnd(total_high)}`;
+  document.getElementById('result-sub').textContent    = `${cfg.label} · ${time.replace('daytime','weekday daytime')} · ${visit === 'diagnosis' ? 'diagnosis only' : 'diagnosis + repair'} · ${size.replace('under1','under 1hr').replace('one2','1–2hrs').replace('two4','2–4hrs').replace('four_plus','4hrs+')}`;
+
+  document.getElementById('breakdown-rows').innerHTML = rows.map(r =>
+    `<div class="breakdown-row"><span class="bk-label">${r.label}</span><span class="bk-value">${r.val}</span></div>`
+  ).join('');
+
+  document.getElementById('factors-list').innerHTML = factors.map(f => `<li>${f}</li>`).join('');
+
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('cta-box').style.display = 'block';
+  document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+
+</body>
+</html>
